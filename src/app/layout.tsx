@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
-import HeaderAuth from "./_components/HeaderAuth";
+import HeaderNav from "./_components/HeaderNav";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -33,7 +33,7 @@ export default function RootLayout({
         <ClerkProvider>
           <header className="flex items-center justify-between px-6 py-4 border-b">
             <span className="font-bold text-lg">Lifting Diary Course</span>
-            <HeaderAuth />
+            <HeaderNav />
           </header>
           {children}
         </ClerkProvider>
