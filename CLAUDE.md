@@ -4,6 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
+## IMPORTANT: Docs-First Requirement
+
+**Before writing any code, you MUST first check the `/docs` directory for relevant documentation.** If a docs file exists that covers the feature, component, API, or pattern you are about to implement, read it and follow its guidance. Only proceed to write code after consulting applicable docs. This applies to all code generation — new files, edits, and refactors alike.
+
 ## Commands
 
 ```bash
@@ -35,6 +39,8 @@ Read `node_modules/next/dist/docs/01-app/02-guides/upgrading/version-16.md` for 
 - **Image/OG params are async** — `params` and `id` in `opengraph-image`, `twitter-image`, `icon`, `apple-icon` generating functions are now Promises.
 - **`sitemap` `id` is async** — the `id` param passed to sitemap generating functions is now a Promise.
 - **Node.js 20.9+ required** — Node 18 no longer supported.
+
+- /docs/Ui.md
 
 ## Architecture
 
