@@ -1,48 +1,24 @@
-import { format } from 'date-fns';
+import { auth } from '@clerk/nextjs/server';
 import { Dumbbell } from 'lucide-react';
+import { redirect } from 'next/navigation';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { DatePicker } from './_components/DatePicker';
+import { getWorkoutsForUserOnDate } from '@/data/workouts';
 
-const MOCK_WORKOUTS = [
-  {
-    id: '1',
-    name: 'Push Day',
-    exercises: [
-      {
-        name: 'Bench Press',
-        sets: [
-          { reps: 8, weight: 80 },
-          { reps: 8, weight: 80 },
-          { reps: 6, weight: 85 },
-        ],
-      },
-      {
-        name: 'Overhead Press',
-        sets: [
-          { reps: 10, weight: 50 },
-          { reps: 10, weight: 50 },
-        ],
-      },
-      {
-        name: 'Tricep Pushdown',
-        sets: [
-          { reps: 12, weight: 30 },
-          { reps: 12, weight: 30 },
-        ],
-      },
-    ],
-  },
-];
+import { DatePicker } from './_components/DatePicker';
 
 export default async function DashboardPage({
   searchParams,
 }: {
   searchParams: Promise<{ date?: string }>;
 }) {
-  const { date: dateParam } = await searchParams;
+  const { userId } = await auth();
+  if (!userId) redirect('/');
 
+  const { date: dateParam } = await searchParams;
   const date = dateParam ? new Date(dateParam) : new Date();
+
+  const workoutList = await getWorkoutsForUserOnDate(userId, date);
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 px-4 py-8">
@@ -52,17 +28,17 @@ export default async function DashboardPage({
       </div>
 
       <section className="space-y-4">
-        {MOCK_WORKOUTS.length === 0 ? (
+        {workoutList.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             No workouts logged for this day.
           </p>
         ) : (
-          MOCK_WORKOUTS.map((workout) => (
+          workoutList.map((workout) => (
             <Card key={workout.id}>
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <Dumbbell className="size-4 text-muted-foreground" />
-                  {workout.name}
+                  {workout.name ?? 'Untitled Workout'}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">

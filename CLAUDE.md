@@ -41,6 +41,7 @@ Read `node_modules/next/dist/docs/01-app/02-guides/upgrading/version-16.md` for 
 - **Node.js 20.9+ required** — Node 18 no longer supported.
 
 - /docs/Ui.md
+- /docs/data-fetching.md
 
 ## Architecture
 
